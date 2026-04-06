@@ -3,109 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>データベース体験教材（選択・射影・結合）</title>
+<title>データベース体験教材（改良版）</title>
 <style>
 :root {
-  --bg:#f4f7fb; --card:#fff; --line:#d8e1ec; --text:#1f2937; --sub:#5b6473;
-  --accent:#2563eb; --accent2:#1d4ed8; --soft:#eef4ff; --good:#15803d;
+  --bg:#f7fbff;
+  --bg-soft:#fefce8;
+  --card:#ffffff;
+  --line:#d7e6de;
+  --text:#17324d;
+  --sub:#557085;
+  --sky:#5ec6f3;
+  --sky-deep:#2f9fd0;
+  --green:#70c18f;
+  --green-deep:#429c66;
+  --yellow:#ffe88a;
+  --yellow-deep:#d5b437;
+  --shadow:0 10px 30px rgba(36, 80, 110, .12);
 }
 * { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",sans-serif; background:var(--bg); color:var(--text); }
-header { padding:22px 18px 12px; background:linear-gradient(135deg,#eff6ff,#f8fafc 62%); border-bottom:1px solid var(--line); }
-h1 { margin:0 0 8px; font-size:1.72rem; }
-.lead { margin:0; color:var(--sub); line-height:1.7; }
-main { max-width:1320px; margin:0 auto; padding:16px; display:grid; grid-template-columns:340px 1fr; gap:16px; }
-.panel { background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 6px 18px rgba(15,23,42,.05); }
-.left { display:grid; gap:16px; align-content:start; }
+body {
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",sans-serif;
+  color:var(--text);
+  background:linear-gradient(180deg,#f5fcff 0%, #f7fff8 55%, #fffef4 100%);
+}
+header {
+  padding:24px 18px 14px;
+  background:linear-gradient(135deg, rgba(94,198,243,.24), rgba(255,232,138,.38) 55%, rgba(112,193,143,.22));
+  border-bottom:1px solid var(--line);
+}
+h1 { margin:0 0 8px; font-size:1.9rem; }
+.lead { margin:0; color:var(--sub); line-height:1.8; max-width:980px; }
+.top-switchbar {
+  position:sticky; top:0; z-index:35;
+  backdrop-filter:blur(12px);
+  background:rgba(255,255,255,.82);
+  border-bottom:1px solid rgba(112,193,143,.28);
+}
+.top-switch-inner {
+  max-width:1380px; margin:0 auto; padding:10px 16px;
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+}
+.switch-btn {
+  border:1px solid rgba(94,198,243,.5);
+  background:#fff;
+  color:var(--text);
+  border-radius:999px;
+  padding:11px 16px;
+  font-weight:700;
+  box-shadow:0 4px 16px rgba(94,198,243,.12);
+  cursor:pointer;
+}
+.switch-btn:hover { transform:translateY(-1px); }
+.switch-btn.active {
+  background:linear-gradient(135deg, var(--sky), var(--green));
+  color:#fff; border-color:transparent;
+}
+.switch-note { margin-left:auto; color:var(--sub); font-size:.93rem; }
+main {
+  max-width:1380px; margin:0 auto; padding:16px;
+  display:grid; grid-template-columns:340px 1fr; gap:16px;
+}
+.panel {
+  background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:22px;
+  box-shadow:var(--shadow);
+}
 .section { padding:16px; }
-.section h2 { margin:0 0 12px; font-size:1.06rem; }
-.mini { color:var(--sub); font-size:.92rem; line-height:1.6; }
-.concepts { display:grid; gap:10px; }
-.concept { border:1px solid var(--line); background:#fbfdff; border-radius:12px; padding:12px; }
-.concept strong { color:var(--accent2); }
+.section h2 { margin:0 0 12px; font-size:1.08rem; }
+.left { display:grid; gap:16px; align-content:start; }
 .controls, .formgrid { display:grid; gap:10px; }
 .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
-label { display:grid; gap:4px; font-size:.92rem; }
-input, select { width:100%; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:white; font-size:.95rem; }
-button { border:0; border-radius:12px; padding:10px 12px; background:var(--accent); color:white; font-size:.95rem; cursor:pointer; }
-button:hover { background:var(--accent2); }
-button.secondary { background:#eef2ff; color:#1e3a8a; border:1px solid #c7d2fe; }
-button.secondary:hover { background:#e0e7ff; }
-button.gray { background:#f3f4f6; color:#374151; border:1px solid #d1d5db; }
-.hint { margin-top:8px; color:#9a6700; font-size:.88rem; line-height:1.5; }
-.success { color:var(--good); min-height:1.35em; font-size:.9rem; }
+label { display:grid; gap:4px; font-size:.92rem; color:var(--text); }
+input, select {
+  width:100%; border:1px solid #cfe2d7; border-radius:12px; padding:10px 12px;
+  background:#fff; font-size:.95rem; color:var(--text);
+}
+button {
+  border:0; border-radius:14px; padding:10px 12px; cursor:pointer;
+  background:linear-gradient(135deg,var(--sky),var(--green)); color:#fff; font-size:.95rem; font-weight:700;
+  box-shadow:0 6px 18px rgba(94,198,243,.18);
+}
+button:hover { filter:brightness(.97); }
+button.gray { background:#f4f9fb; color:var(--text); border:1px solid #d4e4e8; box-shadow:none; }
+button.yellow { background:linear-gradient(135deg, var(--yellow), #ffd25c); color:#5d4a00; }
+button.green { background:linear-gradient(135deg, #92ddb0, #56ba81); }
+.mini { color:var(--sub); font-size:.92rem; line-height:1.7; }
+.success { color:var(--green-deep); min-height:1.3em; font-size:.9rem; }
+.badge-row { display:flex; flex-wrap:wrap; gap:8px; }
+.badge-chip {
+  display:inline-block; padding:5px 10px; border-radius:999px; font-size:.84rem; font-weight:700;
+  background:#eefbf3; color:var(--green-deep); border:1px solid #d8efdf;
+}
 .result-area { padding:16px; }
-.toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.badge { display:inline-block; background:#eff6ff; color:#1d4ed8; border-radius:999px; padding:4px 10px; font-size:.84rem; margin-right:6px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.badge { display:inline-block; background:#e8f8ff; color:var(--sky-deep); border-radius:999px; padding:5px 10px; font-size:.84rem; font-weight:700; margin-right:6px; }
 .status { color:var(--sub); font-size:.95rem; }
 .proj-wrap { margin-bottom:12px; }
 .proj-title { font-size:.92rem; color:var(--sub); margin:0 0 8px; }
-.proj-head-wrap { overflow:auto; border:1px solid var(--line); border-radius:14px; background:#fff; }
-.proj-head-table { width:100%; border-collapse:collapse; min-width:820px; }
-.proj-head-table th { background:#f8fafc; padding:9px 8px; border-right:1px solid #e5e7eb; text-align:left; white-space:nowrap; font-size:.9rem; }
+.proj-head-wrap, .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:16px; background:#fff; }
+.proj-head-table, .main-table, .compact-table { width:100%; border-collapse:collapse; }
+.proj-head-table { min-width:900px; }
+.proj-head-table th { background:#f7fcff; padding:9px 8px; border-right:1px solid #e3eef0; text-align:left; white-space:nowrap; font-size:.9rem; }
 .proj-head-table th:last-child { border-right:0; }
-.proj-head-table label { display:flex; align-items:center; gap:7px; font-size:.9rem; cursor:pointer; }
+.proj-head-table label { display:flex; align-items:center; gap:7px; cursor:pointer; }
+.compact-table th, .compact-table td, .main-table th, .main-table td {
+  padding:10px 11px; border-bottom:1px solid #edf3f2; text-align:left; white-space:nowrap; font-size:.93rem;
+}
+.compact-table th, .main-table th { background:linear-gradient(180deg,#f7fcff,#fefdf3); position:sticky; top:0; z-index:1; }
+.main-table tbody tr:nth-child(odd) td { background:#fcfffd; }
+.main-table tbody tr:hover td, .compact-table tbody tr:hover td { background:#fff8d8; }
+.kicker { display:inline-block; margin-top:8px; font-size:.82rem; padding:4px 8px; background:#fff8d8; color:#8a6a00; border-radius:999px; }
 .join-visual { display:none; margin-bottom:14px; }
-.join-grid { display:grid; grid-template-columns:1fr auto minmax(180px, .9fr) auto 1.25fr; gap:10px; align-items:start; }
-.join-card { border:1px solid var(--line); background:#fff; border-radius:14px; overflow:hidden; min-width:0; }
-.join-card h3 { margin:0; padding:10px 12px; font-size:.96rem; background:#f8fafc; border-bottom:1px solid var(--line); }
-.join-arrow { align-self:center; font-size:1.5rem; color:#64748b; padding:0 4px; }
+.join-grid { display:grid; grid-template-columns:1fr auto minmax(200px,.9fr) auto 1.25fr; gap:10px; align-items:start; }
+.join-card { border:1px solid var(--line); background:#fff; border-radius:16px; overflow:hidden; min-width:0; }
+.join-card h3 { margin:0; padding:10px 12px; font-size:.96rem; background:linear-gradient(90deg,#eefbff,#fefde8); border-bottom:1px solid var(--line); }
+.join-arrow { align-self:center; font-size:1.5rem; color:var(--sky-deep); padding:0 4px; font-weight:700; }
 .compact-wrap { overflow:auto; max-height:360px; }
-.compact-table { width:100%; border-collapse:collapse; min-width:100%; }
-.compact-table th, .compact-table td, .main-table th, .main-table td { padding:9px 11px; border-bottom:1px solid #e5e7eb; text-align:left; white-space:nowrap; font-size:.93rem; }
-.compact-table th, .main-table th { background:#f8fafc; position:sticky; top:0; z-index:1; }
-.compact-table tr:hover td, .main-table tr:hover td { background:#fafcff; }
-.table-wrap { overflow:auto; border:1px solid var(--line); border-radius:14px; background:#fff; }
-.main-table { width:100%; border-collapse:collapse; min-width:820px; }
-.footer-note { padding:0 16px 16px; color:var(--sub); font-size:.9rem; }
-.kicker { display:inline-block; margin-top:8px; font-size:.82rem; padding:4px 8px; background:#f0fdf4; color:#166534; border-radius:999px; }
-
-.top-switchbar {
-  position:sticky; top:0; z-index:30;
-  background:rgba(244,247,251,.92); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
+.footer-note { padding:0 16px 18px; color:var(--sub); font-size:.9rem; }
+.floating-panel {
+  position:fixed; right:18px; width:300px; z-index:45;
+  background:rgba(255,255,255,.97); border:1px solid var(--line); border-radius:20px;
+  box-shadow:0 16px 36px rgba(34,76,100,.16); overflow:hidden;
 }
-.top-switch-inner {
-  max-width:1320px; margin:0 auto; padding:10px 16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+.floating-panel.small { width:290px; }
+.panel-head {
+  padding:12px 14px; cursor:grab; user-select:none; font-weight:800;
+  background:linear-gradient(135deg, rgba(94,198,243,.24), rgba(255,232,138,.35), rgba(112,193,143,.24));
+  display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--line);
 }
-.switch-btn {
-  background:#fff; color:#334155; border:1px solid var(--line);
-  border-radius:999px; padding:11px 16px; font-weight:600;
-  box-shadow:0 3px 10px rgba(15,23,42,.04);
+.panel-head:active { cursor:grabbing; }
+.panel-body { padding:12px 14px 14px; display:grid; gap:10px; }
+.panel-head button {
+  padding:5px 10px; border-radius:999px; background:#fff; color:var(--text); border:1px solid #dbe8e6; box-shadow:none; font-size:.82rem;
 }
-.switch-btn:hover { background:#f8fafc; }
-.switch-btn.active {
-  background:var(--accent); color:#fff; border-color:var(--accent);
-}
-.switch-note { color:var(--sub); font-size:.92rem; margin-left:auto; }
-.floating-guide {
-  position:fixed; top:120px; right:22px; width:300px; z-index:40;
-  background:rgba(255,255,255,.96); border:1px solid var(--line); border-radius:18px;
-  box-shadow:0 14px 36px rgba(15,23,42,.14); overflow:hidden;
-}
-.guide-header {
-  padding:11px 14px; cursor:grab; user-select:none;
-  background:linear-gradient(135deg,#eef4ff,#f8fafc); border-bottom:1px solid var(--line);
-  display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:700;
-}
-.guide-header:active { cursor:grabbing; }
-.guide-body { padding:12px 14px 14px; display:grid; gap:10px; }
-.guide-item { border:1px solid #e5e7eb; border-radius:12px; padding:10px 11px; background:#fbfdff; }
-.guide-item strong { color:var(--accent2); display:block; margin-bottom:4px; }
-.guide-mini { font-size:.84rem; color:var(--sub); }
-@media (max-width: 980px) {
-  .floating-guide {
-    position:static; width:auto; margin:0 16px 10px;
-  }
-  .guide-header { cursor:default; }
-  .top-switch-inner { align-items:stretch; }
+.floating-guide { top:118px; }
+#floatingGuide { top:118px; left:24px; right:auto; }
+#floatingSelect { top:118px; left:340px; right:auto; }
+#floatingScore { top:332px; left:24px; right:auto; }
+#floatingClub { top:332px; right:24px; left:auto; }
+.preset-box { border:1px solid #dbeee3; background:#fafffb; border-radius:14px; padding:10px; }
+.preset-label { font-size:.86rem; color:var(--sub); }
+.info-grid { display:grid; gap:8px; }
+.info-item { border:1px solid #e6f0ed; border-radius:12px; padding:10px; background:#fcfffe; }
+.info-item strong { color:var(--sky-deep); display:block; margin-bottom:4px; }
+@media (max-width: 1200px) {
+  main { grid-template-columns:1fr; }
+  .floating-panel, #floatingSelect, #floatingClub, #floatingScore, .floating-guide { position:static; width:auto; right:auto; top:auto; margin:0 16px 12px; }
+  .panel-head { cursor:default; }
   .switch-note { width:100%; margin-left:0; }
 }
-
 @media (max-width: 980px) {
-  main { grid-template-columns:1fr; }
-  .join-grid { grid-template-columns:1fr; }
+  .grid2, .grid3, .join-grid { grid-template-columns:1fr; }
   .join-arrow { display:none; }
 }
 </style>
@@ -113,7 +162,7 @@ button.gray { background:#f3f4f6; color:#374151; border:1px solid #d1d5db; }
 <body>
 <header>
   <h1>データベース体験教材</h1>
-  <p class="lead">ブラウザだけで、<strong>選択</strong>・<strong>射影</strong>・<strong>結合</strong>を体験できます。表は、横のまとまりが<strong>列（カラム）</strong>、縦の1件ずつが<strong>行（レコード）</strong>です。射影は表の上の<strong>タイトル行チェック</strong>だけで操作でき、結合では「表がくっつく」感じが見えるようにしてあります。</p>
+  <p class="lead">見やすく整理しつつ、黄色・緑・スカイブルーを基調にした改良版です。<strong>選択</strong>・<strong>射影</strong>・<strong>結合</strong>を上の切り替えで試し、散らして配置したフローティングから<strong>成績レコード</strong>や<strong>部活動レコード</strong>を追加できます。</p>
 </header>
 
 <div class="top-switchbar">
@@ -121,109 +170,147 @@ button.gray { background:#f3f4f6; color:#374151; border:1px solid #d1d5db; }
     <button class="switch-btn active" id="switchScores" onclick="showScores()">成績テーブル</button>
     <button class="switch-btn" id="switchClub" onclick="showClubMaster()">部活動マスタ</button>
     <button class="switch-btn" id="switchJoin" onclick="runJoin()">結合を見る</button>
-    <div class="switch-note">上のスイッチで、表の切り替えと結合をすぐ試せます。</div>
+    <div class="switch-note">上のスイッチで表を切り替え、散らしたフローティングで追加やかんたん条件を見やすく試せます。</div>
   </div>
 </div>
 
-<div class="floating-guide" id="floatingGuide">
-  <div class="guide-header" id="guideHandle">
-    <span>選択・射影・結合</span>
-    <span class="guide-mini">ドラッグ可</span>
+<div class="floating-panel small floating-guide" id="floatingGuide">
+  <div class="panel-head drag-handle"><span>選択・射影・結合</span><button type="button" onclick="toggleBody('floatingGuide', this)">開く</button></div>
+  <div class="panel-body" style="display:none;">
+    <div class="info-grid">
+      <div class="info-item"><strong>選択</strong><span class="mini">条件に合う<strong>行（レコード）</strong>だけを取り出します。</span></div>
+      <div class="info-item"><strong>射影</strong><span class="mini">必要な<strong>列（カラム）</strong>だけ残します。タイトル行チェックで変更します。</span></div>
+      <div class="info-item"><strong>結合</strong><span class="mini">成績表と部活動マスタを、共通の部活動名でくっつけます。</span></div>
+    </div>
   </div>
-  <div class="guide-body">
-    <div class="guide-item"><strong>選択</strong><span class="mini">条件に合う<strong>行（レコード）</strong>だけを取り出します。例：数学点数が80点以上。</span></div>
-    <div class="guide-item"><strong>射影</strong><span class="mini">必要な<strong>列（カラム）</strong>だけを残します。タイトル行のチェックで切り替えます。</span></div>
-    <div class="guide-item"><strong>結合</strong><span class="mini">今見えている成績表に、部活動マスタの情報を<strong>くっつけて</strong>表示します。</span></div>
+</div>
+
+
+<div class="floating-panel small" id="floatingSelect">
+  <div class="panel-head drag-handle"><span>選択条件</span><button type="button" onclick="toggleBody('floatingSelect')">閉じる</button></div>
+  <div class="panel-body">
+    <div class="preset-box">
+      <div class="preset-label">かんたん条件だけで選べます</div>
+      <select id="presetCondition" onchange="applyPresetCondition()">
+        <option value="all">すべて表示</option>
+        <option value="math80">数学80点以上</option>
+        <option value="english80">英語80点以上</option>
+        <option value="male">性別：男</option>
+        <option value="female">性別：女</option>
+        <option value="sportsClub">運動部</option>
+        <option value="cultureClub">文化部</option>
+      </select>
+    </div>
+    <div class="grid2">
+      <button class="yellow" onclick="runSelection()">この条件で表示</button>
+      <button class="gray" onclick="clearSelectionFilters()">もとに戻す</button>
+    </div>
+    <div class="mini">細かい入力欄はなくし、プルダウンを選ぶだけにしています。</div>
+  </div>
+</div>
+
+<div class="floating-panel" id="floatingScore">
+  <div class="panel-head drag-handle"><span>成績レコード追加</span><button type="button" onclick="toggleBody('floatingScore')">開閉</button></div>
+  <div class="panel-body">
+    <div class="grid2">
+      <label>年度
+        <input id="inYear" type="number" min="2020" max="2035" value="2026">
+      </label>
+      <label>学年
+        <select id="inGrade">
+          <option value="1">1年</option>
+          <option value="2">2年</option>
+          <option value="3">3年</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid2">
+      <label>クラス
+        <select id="inClass">
+          <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+          <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+        </select>
+      </label>
+      <label>氏名
+        <input id="inName" type="text" placeholder="例: 山田太郎">
+      </label>
+    </div>
+    <div class="grid2">
+      <label>性別
+        <select id="inGender">
+          <option value="女">女</option>
+          <option value="男">男</option>
+        </select>
+      </label>
+      <label>部活動
+        <select id="inClub"></select>
+      </label>
+    </div>
+    <div class="grid3">
+      <label>数学
+        <input id="inMath" type="number" min="0" max="100" value="70">
+      </label>
+      <label>英語
+        <input id="inEnglish" type="number" min="0" max="100" value="70">
+      </label>
+      <label>国語
+        <input id="inJapanese" type="number" min="0" max="100" value="70">
+      </label>
+    </div>
+    <div class="grid2">
+      <button class="green" onclick="addRecord()">成績レコードを追加</button>
+      <button class="gray" onclick="resetData()">成績を初期化</button>
+    </div>
+    <div id="addMessage" class="success"></div>
+  </div>
+</div>
+
+<div class="floating-panel" id="floatingClub">
+  <div class="panel-head drag-handle"><span>部活動レコード追加</span><button type="button" onclick="toggleBody('floatingClub')">開閉</button></div>
+  <div class="panel-body">
+    <label>部活動名
+      <input id="clubNameInput" type="text" placeholder="例: 将棋">
+    </label>
+    <div class="grid2">
+      <label>顧問
+        <input id="clubTeacherInput" type="text" placeholder="例: 佐藤先生">
+      </label>
+      <label>活動日
+        <select id="clubDayInput">
+          <option value="月">月</option><option value="火">火</option><option value="水">水</option>
+          <option value="木">木</option><option value="金">金</option><option value="土">土</option>
+        </select>
+      </label>
+    </div>
+    <label>活動場所
+      <input id="clubPlaceInput" type="text" placeholder="例: 特別教室1">
+    </label>
+    <div class="grid2">
+      <button class="green" onclick="addClubRecord()">部活動を追加</button>
+      <button class="gray" onclick="resetClubData()">部活を初期化</button>
+    </div>
+    <div id="clubAddMessage" class="success"></div>
   </div>
 </div>
 
 <main>
   <div class="left">
-
     <section class="panel section">
-      <h2>選択（行を絞る）</h2>
-      <div class="controls">
-        <div class="grid2">
-          <label>年度
-            <select id="selYear"><option value="">すべて</option></select>
-          </label>
-          <label>学年
-            <select id="selGrade">
-              <option value="">すべて</option>
-              <option value="1">1年</option>
-              <option value="2">2年</option>
-              <option value="3">3年</option>
-            </select>
-          </label>
-        </div>
-        <div class="grid2">
-          <label>クラス
-            <select id="selClass">
-              <option value="">すべて</option>
-              <option value="A">A</option><option value="B">B</option><option value="C">C</option>
-              <option value="D">D</option><option value="E">E</option><option value="F">F</option>
-            </select>
-          </label>
-          <label>部活動
-            <select id="selClub"><option value="">すべて</option></select>
-          </label>
-        </div>
-        <label>数学点数の下限
-          <input id="selMathMin" type="number" min="0" max="100" placeholder="例: 80">
-        </label>
-        <div class="grid2">
-          <button onclick="runSelection()">この条件で選択</button>
-          <button class="gray" onclick="showMath80()">例：数学80点以上</button>
-        </div>
+      <h2>教材の見どころ</h2>
+      <p class="mini">右のフローティングはすべてドラッグできます。追加したデータはこのブラウザ内に保存されるので、授業で少しずつデータを増やしながら「表がどう変わるか」を見せられます。</p>
+      <div class="badge-row">
+        <span class="badge-chip">行 = レコード</span>
+        <span class="badge-chip">列 = カラム</span>
+        <span class="badge-chip">CSV保存対応</span>
       </div>
     </section>
 
     <section class="panel section">
-      <h2>データ入力</h2>
-      <p class="mini">ここで追加したデータは、このブラウザに保存されます。</p>
-      <div class="controls">
-        <div class="grid2">
-          <label>年度
-            <input id="inYear" type="number" min="2020" max="2035" value="2026">
-          </label>
-          <label>学年
-            <select id="inGrade">
-              <option value="1">1年</option>
-              <option value="2">2年</option>
-              <option value="3">3年</option>
-            </select>
-          </label>
-        </div>
-        <div class="grid2">
-          <label>クラス
-            <select id="inClass">
-              <option value="A">A</option><option value="B">B</option><option value="C">C</option>
-              <option value="D">D</option><option value="E">E</option><option value="F">F</option>
-            </select>
-          </label>
-          <label>氏名
-            <input id="inName" type="text" placeholder="例: 山田太郎">
-          </label>
-        </div>
-        <div class="grid3">
-          <label>数学
-            <input id="inMath" type="number" min="0" max="100" value="70">
-          </label>
-          <label>英語
-            <input id="inEnglish" type="number" min="0" max="100" value="70">
-          </label>
-          <label>国語
-            <input id="inJapanese" type="number" min="0" max="100" value="70">
-          </label>
-        </div>
-        <label>部活動
-          <select id="inClub"></select>
-        </label>
-        <div class="grid2">
-          <button onclick="addRecord()">入力して追加</button>
-          <button class="gray" onclick="resetData()">初期データに戻す</button>
-        </div>
-        <div id="addMessage" class="success"></div>
+      <h2>使い方の流れ</h2>
+      <div class="info-grid">
+        <div class="info-item"><strong>1. 選択</strong><span class="mini">右上の条件で行を絞る</span></div>
+        <div class="info-item"><strong>2. 射影</strong><span class="mini">下のチェックで列を残す</span></div>
+        <div class="info-item"><strong>3. 結合</strong><span class="mini">部活動マスタをくっつける</span></div>
       </div>
     </section>
   </div>
@@ -232,7 +319,7 @@ button.gray { background:#f3f4f6; color:#374151; border:1px solid #d1d5db; }
     <div class="toolbar">
       <div>
         <span class="badge" id="modeBadge">成績テーブル</span>
-        <span class="status" id="resultInfo">100件を表示</span>
+        <span class="status" id="resultInfo">0件を表示</span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="gray" onclick="downloadCurrentCsv()">今の表示をCSV保存</button>
@@ -246,7 +333,7 @@ button.gray { background:#f3f4f6; color:#374151; border:1px solid #d1d5db; }
           <thead><tr id="projectionHeadRow"></tr></thead>
         </table>
       </div>
-      
+      <span class="kicker">性別列も追加し、授業で「条件」とのつながりを見せやすくしました</span>
     </div>
 
     <div class="join-visual" id="joinVisual">
@@ -272,55 +359,94 @@ button.gray { background:#f3f4f6; color:#374151; border:1px solid #d1d5db; }
   </section>
 </main>
 
-<div class="footer-note">
-  この教材は 1 つの HTML ファイルだけで動きます。MacBook でもブラウザで開くだけで利用できます。
-</div>
+<div class="footer-note">この教材は1つのHTMLファイルだけで動きます。MacBookでもブラウザで開くだけで利用できます。</div>
 
 <script>
-const INITIAL_SCORES = [{"年度": 2026, "学年": 1, "クラス": "A", "氏名": "小林結衣", "数学点数": 63, "英語点数": 52, "国語点数": 48, "部活動": "写真", "住所": "東京都大田区"}, {"年度": 2026, "学年": 2, "クラス": "A", "氏名": "佐藤健太", "数学点数": 62, "英語点数": 64, "国語点数": 99, "部活動": "書道", "住所": "東京都品川区"}, {"年度": 2026, "学年": 1, "クラス": "F", "氏名": "林里奈", "数学点数": 63, "英語点数": 92, "国語点数": 70, "部活動": "サッカー", "住所": "東京都目黒区"}, {"年度": 2026, "学年": 2, "クラス": "C", "氏名": "小林翔", "数学点数": 62, "英語点数": 78, "国語点数": 48, "部活動": "野球", "住所": "神奈川県鎌倉市"}, {"年度": 2024, "学年": 2, "クラス": "C", "氏名": "山崎直樹", "数学点数": 40, "英語点数": 93, "国語点数": 50, "部活動": "科学", "住所": "東京都大田区"}, {"年度": 2026, "学年": 2, "クラス": "F", "氏名": "山崎真央", "数学点数": 59, "英語点数": 43, "国語点数": 40, "部活動": "バレーボール", "住所": "神奈川県横浜市"}, {"年度": 2024, "学年": 1, "クラス": "A", "氏名": "佐々木直樹", "数学点数": 93, "英語点数": 81, "国語点数": 55, "部活動": "美術", "住所": "神奈川県川崎市"}, {"年度": 2024, "学年": 3, "クラス": "C", "氏名": "高橋優奈", "数学点数": 56, "英語点数": 66, "国語点数": 55, "部活動": "茶道", "住所": "神奈川県鎌倉市"}, {"年度": 2025, "学年": 3, "クラス": "F", "氏名": "林結衣", "数学点数": 76, "英語点数": 42, "国語点数": 64, "部活動": "サッカー", "住所": "神奈川県川崎市"}, {"年度": 2025, "学年": 2, "クラス": "A", "氏名": "山本蓮", "数学点数": 75, "英語点数": 62, "国語点数": 98, "部活動": "科学", "住所": "神奈川県逗子市"}, {"年度": 2024, "学年": 2, "クラス": "B", "氏名": "中村芽衣", "数学点数": 68, "英語点数": 89, "国語点数": 86, "部活動": "美術", "住所": "東京都世田谷区"}, {"年度": 2024, "学年": 3, "クラス": "D", "氏名": "高橋花子", "数学点数": 49, "英語点数": 54, "国語点数": 55, "部活動": "科学", "住所": "東京都港区"}, {"年度": 2024, "学年": 2, "クラス": "D", "氏名": "山崎颯太", "数学点数": 67, "英語点数": 36, "国語点数": 49, "部活動": "写真", "住所": "神奈川県横浜市"}, {"年度": 2026, "学年": 2, "クラス": "A", "氏名": "加藤里奈", "数学点数": 55, "英語点数": 93, "国語点数": 35, "部活動": "吹奏楽", "住所": "神奈川県葉山町"}, {"年度": 2024, "学年": 3, "クラス": "A", "氏名": "加藤蒼", "数学点数": 60, "英語点数": 54, "国語点数": 82, "部活動": "バスケットボール", "住所": "神奈川県葉山町"}, {"年度": 2026, "学年": 1, "クラス": "E", "氏名": "吉田七海", "数学点数": 37, "英語点数": 49, "国語点数": 81, "部活動": "吹奏楽", "住所": "東京都世田谷区"}, {"年度": 2024, "学年": 1, "クラス": "E", "氏名": "高橋健太", "数学点数": 97, "英語点数": 43, "国語点数": 51, "部活動": "バスケットボール", "住所": "神奈川県逗子市"}, {"年度": 2026, "学年": 1, "クラス": "C", "氏名": "木村優奈", "数学点数": 89, "英語点数": 62, "国語点数": 60, "部活動": "吹奏楽", "住所": "神奈川県鎌倉市"}, {"年度": 2026, "学年": 3, "クラス": "C", "氏名": "松本蒼", "数学点数": 92, "英語点数": 50, "国語点数": 66, "部活動": "バレーボール", "住所": "東京都大田区"}, {"年度": 2025, "学年": 1, "クラス": "E", "氏名": "林結衣", "数学点数": 63, "英語点数": 35, "国語点数": 44, "部活動": "サッカー", "住所": "東京都世田谷区"}, {"年度": 2024, "学年": 1, "クラス": "C", "氏名": "高橋蒼", "数学点数": 65, "英語点数": 70, "国語点数": 97, "部活動": "バレーボール", "住所": "神奈川県葉山町"}, {"年度": 2024, "学年": 3, "クラス": "E", "氏名": "清水七海", "数学点数": 66, "英語点数": 95, "国語点数": 87, "部活動": "バレーボール", "住所": "東京都大田区"}, {"年度": 2024, "学年": 3, "クラス": "D", "氏名": "山田里奈", "数学点数": 87, "英語点数": 94, "国語点数": 41, "部活動": "野球", "住所": "東京都品川区"}, {"年度": 2025, "学年": 3, "クラス": "C", "氏名": "田中結衣", "数学点数": 59, "英語点数": 59, "国語点数": 92, "部活動": "バスケットボール", "住所": "神奈川県鎌倉市"}, {"年度": 2024, "学年": 2, "クラス": "D", "氏名": "中村健太", "数学点数": 91, "英語点数": 47, "国語点数": 41, "部活動": "写真", "住所": "東京都品川区"}, {"年度": 2024, "学年": 1, "クラス": "B", "氏名": "山口七海", "数学点数": 96, "英語点数": 62, "国語点数": 86, "部活動": "サッカー", "住所": "東京都目黒区"}, {"年度": 2025, "学年": 1, "クラス": "D", "氏名": "小林颯太", "数学点数": 71, "英語点数": 89, "国語点数": 97, "部活動": "バスケットボール", "住所": "東京都世田谷区"}, {"年度": 2025, "学年": 1, "クラス": "A", "氏名": "清水芽衣", "数学点数": 42, "英語点数": 75, "国語点数": 42, "部活動": "サッカー", "住所": "東京都港区"}, {"年度": 2025, "学年": 3, "クラス": "E", "氏名": "渡辺花子", "数学点数": 100, "英語点数": 45, "国語点数": 58, "部活動": "野球", "住所": "東京都港区"}, {"年度": 2024, "学年": 3, "クラス": "B", "氏名": "佐々木美咲", "数学点数": 66, "英語点数": 40, "国語点数": 45, "部活動": "科学", "住所": "東京都港区"}, {"年度": 2026, "学年": 3, "クラス": "C", "氏名": "小林拓海", "数学点数": 75, "英語点数": 65, "国語点数": 68, "部活動": "科学", "住所": "東京都目黒区"}, {"年度": 2026, "学年": 3, "クラス": "C", "氏名": "松本大輔", "数学点数": 44, "英語点数": 36, "国語点数": 93, "部活動": "書道", "住所": "東京都港区"}, {"年度": 2024, "学年": 1, "クラス": "E", "氏名": "山本蒼", "数学点数": 68, "英語点数": 51, "国語点数": 79, "部活動": "野球", "住所": "東京都世田谷区"}, {"年度": 2025, "学年": 2, "クラス": "B", "氏名": "松本芽衣", "数学点数": 73, "英語点数": 36, "国語点数": 73, "部活動": "野球", "住所": "東京都目黒区"}, {"年度": 2025, "学年": 1, "クラス": "A", "氏名": "林翔", "数学点数": 69, "英語点数": 71, "国語点数": 61, "部活動": "美術", "住所": "東京都世田谷区"}, {"年度": 2026, "学年": 3, "クラス": "C", "氏名": "木村七海", "数学点数": 67, "英語点数": 41, "国語点数": 46, "部活動": "科学", "住所": "神奈川県横浜市"}, {"年度": 2024, "学年": 1, "クラス": "C", "氏名": "伊藤直樹", "数学点数": 55, "英語点数": 91, "国語点数": 89, "部活動": "写真", "住所": "東京都品川区"}, {"年度": 2024, "学年": 1, "クラス": "F", "氏名": "伊藤芽衣", "数学点数": 39, "英語点数": 82, "国語点数": 53, "部活動": "科学", "住所": "東京都目黒区"}, {"年度": 2024, "学年": 2, "クラス": "C", "氏名": "鈴木真央", "数学点数": 61, "英語点数": 66, "国語点数": 48, "部活動": "美術", "住所": "神奈川県葉山町"}, {"年度": 2025, "学年": 3, "クラス": "F", "氏名": "伊藤結衣", "数学点数": 55, "英語点数": 57, "国語点数": 87, "部活動": "サッカー", "住所": "東京都目黒区"}, {"年度": 2026, "学年": 2, "クラス": "D", "氏名": "中村直樹", "数学点数": 55, "英語点数": 48, "国語点数": 83, "部活動": "サッカー", "住所": "神奈川県逗子市"}, {"年度": 2024, "学年": 1, "クラス": "D", "氏名": "山田彩乃", "数学点数": 64, "英語点数": 63, "国語点数": 38, "部活動": "バレーボール", "住所": "神奈川県鎌倉市"}, {"年度": 2025, "学年": 2, "クラス": "A", "氏名": "小林真央", "数学点数": 100, "英語点数": 86, "国語点数": 77, "部活動": "サッカー", "住所": "東京都大田区"}, {"年度": 2025, "学年": 1, "クラス": "E", "氏名": "小林花子", "数学点数": 48, "英語点数": 90, "国語点数": 79, "部活動": "美術", "住所": "神奈川県鎌倉市"}, {"年度": 2026, "学年": 3, "クラス": "A", "氏名": "佐々木蓮", "数学点数": 59, "英語点数": 67, "国語点数": 40, "部活動": "科学", "住所": "東京都品川区"}, {"年度": 2026, "学年": 3, "クラス": "F", "氏名": "山本真央", "数学点数": 90, "英語点数": 43, "国語点数": 77, "部活動": "書道", "住所": "神奈川県川崎市"}, {"年度": 2026, "学年": 1, "クラス": "F", "氏名": "加藤蒼", "数学点数": 74, "英語点数": 87, "国語点数": 76, "部活動": "科学", "住所": "神奈川県横浜市"}, {"年度": 2026, "学年": 1, "クラス": "B", "氏名": "山口悠斗", "数学点数": 57, "英語点数": 73, "国語点数": 86, "部活動": "写真", "住所": "東京都品川区"}, {"年度": 2025, "学年": 2, "クラス": "B", "氏名": "山口蓮", "数学点数": 76, "英語点数": 94, "国語点数": 91, "部活動": "茶道", "住所": "東京都世田谷区"}, {"年度": 2026, "学年": 2, "クラス": "F", "氏名": "渡辺健太", "数学点数": 71, "英語点数": 100, "国語点数": 77, "部活動": "野球", "住所": "東京都世田谷区"}, {"年度": 2026, "学年": 2, "クラス": "B", "氏名": "山本翔", "数学点数": 38, "英語点数": 40, "国語点数": 66, "部活動": "茶道", "住所": "東京都港区"}, {"年度": 2024, "学年": 2, "クラス": "D", "氏名": "清水拓海", "数学点数": 84, "英語点数": 98, "国語点数": 86, "部活動": "バレーボール", "住所": "東京都目黒区"}, {"年度": 2026, "学年": 3, "クラス": "A", "氏名": "田中里奈", "数学点数": 63, "英語点数": 57, "国語点数": 94, "部活動": "サッカー", "住所": "神奈川県葉山町"}, {"年度": 2024, "学年": 1, "クラス": "D", "氏名": "伊藤颯太", "数学点数": 75, "英語点数": 91, "国語点数": 99, "部活動": "科学", "住所": "神奈川県葉山町"}, {"年度": 2025, "学年": 1, "クラス": "F", "氏名": "井上颯太", "数学点数": 68, "英語点数": 66, "国語点数": 70, "部活動": "写真", "住所": "神奈川県逗子市"}, {"年度": 2026, "学年": 1, "クラス": "C", "氏名": "松本健太", "数学点数": 71, "英語点数": 65, "国語点数": 69, "部活動": "美術", "住所": "神奈川県川崎市"}, {"年度": 2026, "学年": 1, "クラス": "B", "氏名": "伊藤結衣", "数学点数": 84, "英語点数": 54, "国語点数": 62, "部活動": "野球", "住所": "神奈川県鎌倉市"}, {"年度": 2025, "学年": 2, "クラス": "E", "氏名": "松本里奈", "数学点数": 42, "英語点数": 61, "国語点数": 88, "部活動": "科学", "住所": "東京都港区"}, {"年度": 2026, "学年": 1, "クラス": "E", "氏名": "佐々木七海", "数学点数": 35, "英語点数": 80, "国語点数": 73, "部活動": "科学", "住所": "神奈川県鎌倉市"}, {"年度": 2026, "学年": 3, "クラス": "F", "氏名": "林優奈", "数学点数": 63, "英語点数": 97, "国語点数": 63, "部活動": "吹奏楽", "住所": "神奈川県鎌倉市"}, {"年度": 2025, "学年": 1, "クラス": "D", "氏名": "吉田悠斗", "数学点数": 56, "英語点数": 94, "国語点数": 51, "部活動": "書道", "住所": "神奈川県葉山町"}, {"年度": 2024, "学年": 2, "クラス": "E", "氏名": "清水太郎", "数学点数": 45, "英語点数": 89, "国語点数": 52, "部活動": "茶道", "住所": "東京都目黒区"}, {"年度": 2024, "学年": 2, "クラス": "D", "氏名": "吉田拓海", "数学点数": 93, "英語点数": 76, "国語点数": 78, "部活動": "科学", "住所": "神奈川県横浜市"}, {"年度": 2025, "学年": 2, "クラス": "A", "氏名": "井上太郎", "数学点数": 41, "英語点数": 79, "国語点数": 63, "部活動": "野球", "住所": "東京都品川区"}, {"年度": 2024, "学年": 1, "クラス": "B", "氏名": "佐藤優奈", "数学点数": 54, "英語点数": 65, "国語点数": 51, "部活動": "茶道", "住所": "東京都大田区"}, {"年度": 2026, "学年": 1, "クラス": "D", "氏名": "小林真央", "数学点数": 56, "英語点数": 49, "国語点数": 55, "部活動": "吹奏楽", "住所": "東京都大田区"}, {"年度": 2026, "学年": 1, "クラス": "C", "氏名": "清水悠斗", "数学点数": 85, "英語点数": 60, "国語点数": 44, "部活動": "書道", "住所": "東京都世田谷区"}, {"年度": 2024, "学年": 3, "クラス": "C", "氏名": "山崎美咲", "数学点数": 40, "英語点数": 79, "国語点数": 89, "部活動": "美術", "住所": "東京都大田区"}, {"年度": 2026, "学年": 3, "クラス": "C", "氏名": "佐藤里奈", "数学点数": 97, "英語点数": 48, "国語点数": 90, "部活動": "美術", "住所": "神奈川県逗子市"}, {"年度": 2026, "学年": 1, "クラス": "D", "氏名": "渡辺蒼", "数学点数": 69, "英語点数": 96, "国語点数": 94, "部活動": "科学", "住所": "東京都港区"}, {"年度": 2025, "学年": 2, "クラス": "B", "氏名": "高橋直樹", "数学点数": 92, "英語点数": 66, "国語点数": 94, "部活動": "書道", "住所": "東京都港区"}, {"年度": 2026, "学年": 2, "クラス": "C", "氏名": "佐藤七海", "数学点数": 76, "英語点数": 58, "国語点数": 97, "部活動": "バレーボール", "住所": "神奈川県川崎市"}, {"年度": 2025, "学年": 2, "クラス": "C", "氏名": "山崎直樹", "数学点数": 36, "英語点数": 59, "国語点数": 45, "部活動": "バレーボール", "住所": "神奈川県鎌倉市"}, {"年度": 2025, "学年": 3, "クラス": "B", "氏名": "井上七海", "数学点数": 92, "英語点数": 37, "国語点数": 46, "部活動": "吹奏楽", "住所": "東京都世田谷区"}, {"年度": 2025, "学年": 3, "クラス": "B", "氏名": "加藤蓮", "数学点数": 82, "英語点数": 95, "国語点数": 79, "部活動": "科学", "住所": "神奈川県葉山町"}, {"年度": 2025, "学年": 2, "クラス": "F", "氏名": "松本直樹", "数学点数": 74, "英語点数": 67, "国語点数": 64, "部活動": "野球", "住所": "東京都世田谷区"}, {"年度": 2025, "学年": 1, "クラス": "F", "氏名": "林陽菜", "数学点数": 59, "英語点数": 62, "国語点数": 96, "部活動": "吹奏楽", "住所": "東京都港区"}, {"年度": 2026, "学年": 3, "クラス": "C", "氏名": "田中拓海", "数学点数": 72, "英語点数": 64, "国語点数": 81, "部活動": "バスケットボール", "住所": "神奈川県横浜市"}, {"年度": 2024, "学年": 3, "クラス": "E", "氏名": "伊藤直樹", "数学点数": 40, "英語点数": 41, "国語点数": 72, "部活動": "バスケットボール", "住所": "神奈川県逗子市"}, {"年度": 2024, "学年": 1, "クラス": "E", "氏名": "加藤七海", "数学点数": 96, "英語点数": 91, "国語点数": 78, "部活動": "バスケットボール", "住所": "東京都品川区"}, {"年度": 2025, "学年": 2, "クラス": "A", "氏名": "高橋悠斗", "数学点数": 97, "英語点数": 44, "国語点数": 41, "部活動": "バスケットボール", "住所": "東京都目黒区"}, {"年度": 2026, "学年": 2, "クラス": "A", "氏名": "中村美咲", "数学点数": 88, "英語点数": 63, "国語点数": 83, "部活動": "茶道", "住所": "神奈川県逗子市"}, {"年度": 2025, "学年": 3, "クラス": "D", "氏名": "加藤蓮", "数学点数": 42, "英語点数": 47, "国語点数": 61, "部活動": "バレーボール", "住所": "神奈川県横浜市"}, {"年度": 2026, "学年": 1, "クラス": "B", "氏名": "中村陽菜", "数学点数": 44, "英語点数": 55, "国語点数": 35, "部活動": "科学", "住所": "神奈川県逗子市"}, {"年度": 2026, "学年": 3, "クラス": "D", "氏名": "加藤花子", "数学点数": 64, "英語点数": 71, "国語点数": 71, "部活動": "茶道", "住所": "東京都大田区"}, {"年度": 2026, "学年": 1, "クラス": "C", "氏名": "清水拓海", "数学点数": 89, "英語点数": 49, "国語点数": 63, "部活動": "バスケットボール", "住所": "神奈川県横浜市"}, {"年度": 2024, "学年": 1, "クラス": "A", "氏名": "渡辺彩乃", "数学点数": 71, "英語点数": 91, "国語点数": 50, "部活動": "茶道", "住所": "神奈川県横浜市"}, {"年度": 2026, "学年": 2, "クラス": "C", "氏名": "木村芽衣", "数学点数": 98, "英語点数": 91, "国語点数": 45, "部活動": "書道", "住所": "東京都品川区"}, {"年度": 2025, "学年": 3, "クラス": "C", "氏名": "山崎直樹", "数学点数": 38, "英語点数": 46, "国語点数": 64, "部活動": "書道", "住所": "東京都港区"}, {"年度": 2024, "学年": 3, "クラス": "C", "氏名": "清水花子", "数学点数": 57, "英語点数": 95, "国語点数": 91, "部活動": "吹奏楽", "住所": "東京都目黒区"}, {"年度": 2026, "学年": 2, "クラス": "F", "氏名": "井上健太", "数学点数": 95, "英語点数": 79, "国語点数": 87, "部活動": "美術", "住所": "神奈川県川崎市"}, {"年度": 2026, "学年": 1, "クラス": "B", "氏名": "吉田里奈", "数学点数": 98, "英語点数": 71, "国語点数": 86, "部活動": "写真", "住所": "東京都品川区"}, {"年度": 2025, "学年": 1, "クラス": "C", "氏名": "小林大輔", "数学点数": 49, "英語点数": 86, "国語点数": 100, "部活動": "サッカー", "住所": "神奈川県葉山町"}, {"年度": 2025, "学年": 2, "クラス": "A", "氏名": "山本蒼", "数学点数": 81, "英語点数": 98, "国語点数": 91, "部活動": "サッカー", "住所": "東京都世田谷区"}, {"年度": 2025, "学年": 3, "クラス": "B", "氏名": "加藤颯太", "数学点数": 97, "英語点数": 50, "国語点数": 38, "部活動": "書道", "住所": "東京都世田谷区"}, {"年度": 2026, "学年": 1, "クラス": "C", "氏名": "林太郎", "数学点数": 87, "英語点数": 46, "国語点数": 63, "部活動": "野球", "住所": "神奈川県逗子市"}, {"年度": 2024, "学年": 3, "クラス": "B", "氏名": "井上彩乃", "数学点数": 100, "英語点数": 69, "国語点数": 88, "部活動": "茶道", "住所": "神奈川県逗子市"}, {"年度": 2024, "学年": 2, "クラス": "E", "氏名": "伊藤悠斗", "数学点数": 59, "英語点数": 100, "国語点数": 52, "部活動": "野球", "住所": "神奈川県横浜市"}, {"年度": 2025, "学年": 2, "クラス": "E", "氏名": "小林太郎", "数学点数": 71, "英語点数": 73, "国語点数": 97, "部活動": "バスケットボール", "住所": "神奈川県逗子市"}, {"年度": 2026, "学年": 2, "クラス": "C", "氏名": "吉田芽衣", "数学点数": 83, "英語点数": 93, "国語点数": 76, "部活動": "バレーボール", "住所": "東京都世田谷区"}];
-const CLUB_MASTER = [{"部活動": "サッカー", "顧問": "山本先生", "活動日": "火", "活動場所": "第1グラウンド"}, {"部活動": "野球", "顧問": "田中先生", "活動日": "月", "活動場所": "野球場"}, {"部活動": "バスケットボール", "顧問": "佐藤先生", "活動日": "水", "活動場所": "第1体育館"}, {"部活動": "バレーボール", "顧問": "中村先生", "活動日": "木", "活動場所": "第2体育館"}, {"部活動": "吹奏楽", "顧問": "高橋先生", "活動日": "金", "活動場所": "音楽室"}, {"部活動": "美術", "顧問": "小林先生", "活動日": "水", "活動場所": "美術室"}, {"部活動": "科学", "顧問": "伊藤先生", "活動日": "火", "活動場所": "理科室"}, {"部活動": "茶道", "顧問": "渡辺先生", "活動日": "木", "活動場所": "和室"}, {"部活動": "写真", "顧問": "加藤先生", "活動日": "金", "活動場所": "情報教室"}, {"部活動": "書道", "顧問": "山口先生", "活動日": "月", "活動場所": "書道室"}];
-const STORAGE_KEY = "db_taiken_scores_v2";
-const SCORE_COLUMNS = ["年度","学年","クラス","氏名","数学点数","英語点数","国語点数","部活動"];
+const INITIAL_SCORES = [{"年度": 2026, "学年": 1, "クラス": "A", "氏名": "小林結衣", "数学点数": 63, "英語点数": 52, "国語点数": 48, "部活動": "写真", "住所": "東京都大田区"}, {"年度": 2026, "学年": 2, "クラス": "A", "氏名": "佐藤健太", "数学点数": 62, "英語点数": 64, "国語点数": 99, "部活動": "書道", "住所": "東京都品川区"}, {"年度": 2026, "学年": 1, "クラス": "F", "氏名": "林里奈", "数学点数": 63, "英語点数": 92, "国語点数": 70, "部活動": "サッカー", "住所": "東京都目黒区"}, {"年度": 2026, "学年": 2, "クラス": "C", "氏名": "小林翔", "数学点数": 62, "英語点数": 78, "国語点数": 48, "部活動": "野球", "住所": "神奈川県鎌倉市"}, {"年度": 2024, "学年": 2, "クラス": "C", "氏名": "山崎直樹", "数学点数": 40, "英語点数": 93, "国語点数": 50, "部活動": "科学", "住所": "東京都大田区"}, {"年度": 2026, "学年": 2, "クラス": "F", "氏名": "山崎真央", "数学点数": 59, "英語点数": 43, "国語点数": 40, "部活動": "バレーボール", "住所": "神奈川県横浜市"}, {"年度": 2024, "学年": 1, "クラス": "A", "氏名": "佐々木直樹", "数学点数": 93, "英語点数": 81, "国語点数": 55, "部活動": "美術", "住所": "神奈川県川崎市"}, {"年度": 2024, "学年": 3, "クラス": "C", "氏名": "高橋優奈", "数学点数": 56, "英語点数": 66, "国語点数": 55, "部活動": "茶道", "住所": "神奈川県鎌倉市"}, {"年度": 2025, "学年": 3, "クラス": "F", "氏名": "林結衣", "数学点数": 76, "英語点数": 42, "国語点数": 64, "部活動": "サッカー", "住所": "神奈川県川崎市"}, {"年度": 2025, "学年": 2, "クラス": "A", "氏名": "山本蓮", "数学点数": 75, "英語点数": 62, "国語点数": 98, "部活動": "科学", "住所": "神奈川県逗子市"}, {"年度": 2024, "学年": 2, "クラス": "B", "氏名": "中村芽衣", "数学点数": 68, "英語点数": 89, "国語点数": 86, "部活動": "美術", "住所": "東京都世田谷区"}, {"年度": 2024, "学年": 3, "クラス": "D", "氏名": "高橋花子", "数学点数": 49, "英語点数": 54, "国語点数": 55, "部活動": "科学", "住所": "東京都港区"}, {"年度": 2024, "学年": 2, "クラス": "D", "氏名": "山崎颯太", "数学点数": 67, "英語点数": 36, "国語点数": 49, "部活動": "写真", "住所": "神奈川県横浜市"}, {"年度": 2026, "学年": 2, "クラス": "A", "氏名": "加藤里奈", "数学点数": 55, "英語点数": 93, "国語点数": 35, "部活動": "吹奏楽", "住所": "神奈川県葉山町"}, {"年度": 2024, "学年": 3, "クラス": "A", "氏名": "加藤蒼", "数学点数": 60, "英語点数": 54, "国語点数": 82, "部活動": "バスケットボール", "住所": "神奈川県葉山町"}, {"年度": 2026, "学年": 1, "クラス": "E", "氏名": "吉田七海", "数学点数": 37, "英語点数": 49, "国語点数": 81, "部活動": "吹奏楽", "住所": "東京都世田谷区"}, {"年度": 2024, "学年": 1, "クラス": "E", "氏名": "高橋健太", "数学点数": 97, "英語点数": 43, "国語点数": 51, "部活動": "バスケットボール", "住所": "神奈川県逗子市"}, {"年度": 2026, "学年": 1, "クラス": "C", "氏名": "木村優奈", "数学点数": 89, "英語点数": 62, "国語点数": 60, "部活動": "吹奏楽", "住所": "神奈川県鎌倉市"}, {"年度": 2026, "学年": 3, "クラス": "C", "氏名": "松本蒼", "数学点数": 92, "英語点数": 50, "国語点数": 66, "部活動": "バレーボール", "住所": "東京都大田区"}, {"年度": 2025, "学年": 1, "クラス": "E", "氏名": "林結衣", "数学点数": 63, "英語点数": 35, "国語点数": 44, "部活動": "サッカー", "住所": "東京都世田谷区"}, {"年度": 2024, "学年": 1, "クラス": "C", "氏名": "高橋蒼", "数学点数": 65, "英語点数": 70, "国語点数": 97, "部活動": "バレーボール", "住所": "神奈川県葉山町"}, {"年度": 2024, "学年": 3, "クラス": "E", "氏名": "清水七海", "数学点数": 66, "英語点数": 95, "国語点数": 87, "部活動": "バレーボール", "住所": "東京都大田区"}, {"年度": 2024, "学年": 3, "クラス": "D", "氏名": "山田里奈", "数学点数": 87, "英語点数": 94, "国語点数": 41, "部活動": "野球", "住所": "東京都品川区"}, {"年度": 2025, "学年": 3, "クラス": "C", "氏名": "田中結衣", "数学点数": 59, "英語点数": 59, "国語点数": 92, "部活動": "バスケットボール", "住所": "神奈川県鎌倉市"}, {"年度": 2024, "学年": 2, "クラス": "D", "氏名": "中村健太", "数学点数": 91, "英語点数": 47, "国語点数": 41, "部活動": "写真", "住所": "東京都品川区"}, {"年度": 2024, "学年": 1, "クラス": "B", "氏名": "山口七海", "数学点数": 96, "英語点数": 62, "国語点数": 86, "部活動": "サッカー", "住所": "東京都目黒区"}, {"年度": 2025, "学年": 1, "クラス": "D", "氏名": "小林颯太", "数学点数": 71, "英語点数": 89, "国語点数": 97, "部活動": "バスケットボール", "住所": "東京都世田谷区"}, {"年度": 2025, "学年": 1, "クラス": "A", "氏名": "清水芽衣", "数学点数": 42, "英語点数": 75, "国語点数": 42, "部活動": "サッカー", "住所": "東京都港区"}, {"年度": 2025, "学年": 3, "クラス": "E", "氏名": "渡辺花子", "数学点数": 100, "英語点数": 45, "国語点数": 58, "部活動": "野球", "住所": "東京都港区"}, {"年度": 2024, "学年": 3, "クラス": "B", "氏名": "佐々木美咲", "数学点数": 66, "英語点数": 40, "国語点数": 45, "部活動": "科学", "住所": "東京都港区"}];
+const INITIAL_CLUB_MASTER = [{"部活動": "サッカー", "顧問": "山本先生", "活動日": "火", "活動場所": "第1グラウンド"}, {"部活動": "野球", "顧問": "田中先生", "活動日": "月", "活動場所": "野球場"}, {"部活動": "バスケットボール", "顧問": "佐藤先生", "活動日": "水", "活動場所": "第1体育館"}, {"部活動": "バレーボール", "顧問": "中村先生", "活動日": "木", "活動場所": "第2体育館"}, {"部活動": "吹奏楽", "顧問": "高橋先生", "活動日": "金", "活動場所": "音楽室"}, {"部活動": "美術", "顧問": "小林先生", "活動日": "水", "活動場所": "美術室"}, {"部活動": "科学", "顧問": "伊藤先生", "活動日": "火", "活動場所": "理科室"}, {"部活動": "茶道", "顧問": "渡辺先生", "活動日": "木", "活動場所": "和室"}, {"部活動": "写真", "顧問": "加藤先生", "活動日": "金", "活動場所": "情報教室"}, {"部活動": "書道", "顧問": "山口先生", "活動日": "月", "活動場所": "書道室"}];
+const SPORTS_CLUBS = ["サッカー","野球","バスケットボール","バレーボール"];
+const STORAGE_KEY = "db_taiken_scores_v4";
+const CLUB_STORAGE_KEY = "db_taiken_clubs_v1";
+const SCORE_COLUMNS = ["年度","学年","クラス","氏名","性別","数学点数","英語点数","国語点数","部活動"];
 const JOIN_EXTRA_COLUMNS = ["顧問","活動日","活動場所"];
 
 const state = {
   baseRows: [],
-  projectionColumns: ["年度","学年","クラス","氏名","数学点数","部活動"],
+  projectionColumns: ["年度","学年","クラス","氏名","性別","数学点数","部活動"],
   currentRows: [],
   currentColumns: [],
   currentMode: "成績テーブル",
   currentKind: "scores"
 };
 
-function setTopSwitch(active) {
-  const map = {
-    scores: document.getElementById("switchScores"),
-    club: document.getElementById("switchClub"),
-    join: document.getElementById("switchJoin")
-  };
-  Object.entries(map).forEach(([key, el]) => {
-    if (!el) return;
-    el.classList.toggle("active", key === active);
-  });
+function genderFromName(name) {
+  const femaleHints = ["花子","芽衣","優奈","里奈","七海","真央","結衣","美咲","陽菜","彩乃"];
+  return femaleHints.some(h => String(name).includes(h)) ? "女" : "男";
 }
 
-function enableFloatingGuide() {
-  const panel = document.getElementById("floatingGuide");
-  const handle = document.getElementById("guideHandle");
-  if (!panel || !handle || window.innerWidth <= 980) return;
+function sanitizeScores(rows) {
+  return rows.map(r => {
+    const o = {};
+    SCORE_COLUMNS.forEach(c => {
+      if (c === "性別") o[c] = r[c] || genderFromName(r["氏名"] || "");
+      else o[c] = r[c];
+    });
+    return o;
+  });
+}
+function sanitizeClubs(rows) {
+  return rows.map(r => ({
+    "部活動": r["部活動"],
+    "顧問": r["顧問"],
+    "活動日": r["活動日"],
+    "活動場所": r["活動場所"]
+  }));
+}
+function getScores() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) { try { return sanitizeScores(JSON.parse(saved)); } catch (e) { console.error(e); } }
+  return sanitizeScores(INITIAL_SCORES);
+}
+function saveScores(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeScores(data))); }
+function getClubMaster() {
+  const saved = localStorage.getItem(CLUB_STORAGE_KEY);
+  if (saved) { try { return sanitizeClubs(JSON.parse(saved)); } catch (e) { console.error(e); } }
+  return sanitizeClubs(INITIAL_CLUB_MASTER);
+}
+function saveClubMaster(data) { localStorage.setItem(CLUB_STORAGE_KEY, JSON.stringify(sanitizeClubs(data))); }
+function unique(arr) { return [...new Set(arr)]; }
+
+function setTopSwitch(active) {
+  const map = { scores: switchScores, club: switchClub, join: switchJoin };
+  Object.entries(map).forEach(([key, el]) => el.classList.toggle('active', key === active));
+}
+function toggleBody(id, btn) {
+  const body = document.querySelector('#' + id + ' .panel-body');
+  const isHidden = getComputedStyle(body).display === 'none';
+  body.style.display = isHidden ? 'grid' : 'none';
+  const button = btn || document.querySelector('#' + id + ' .panel-head button');
+  if (button) button.textContent = isHidden ? '閉じる' : '開く';
+}
+function enableDrag(id) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const handle = panel.querySelector('.drag-handle');
+  const toggleBtn = panel.querySelector('.panel-head button');
+  if (!handle || window.innerWidth <= 1200) return;
 
   let dragging = false, startX = 0, startY = 0, baseLeft = 0, baseTop = 0;
 
   const startDrag = (clientX, clientY) => {
     const rect = panel.getBoundingClientRect();
-    panel.style.left = rect.left + "px";
-    panel.style.top = rect.top + "px";
-    panel.style.right = "auto";
+    panel.style.left = rect.left + 'px';
+    panel.style.top = rect.top + 'px';
+    panel.style.right = 'auto';
     dragging = true;
     startX = clientX;
     startY = clientY;
     baseLeft = rect.left;
     baseTop = rect.top;
+    document.body.style.userSelect = 'none';
   };
 
   const moveDrag = (clientX, clientY) => {
@@ -329,273 +455,175 @@ function enableFloatingGuide() {
     const maxTop = Math.max(8, window.innerHeight - panel.offsetHeight - 8);
     const left = Math.min(maxLeft, Math.max(8, baseLeft + clientX - startX));
     const top = Math.min(maxTop, Math.max(8, baseTop + clientY - startY));
-    panel.style.left = left + "px";
-    panel.style.top = top + "px";
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
   };
 
-  handle.addEventListener("mousedown", e => {
+  const endDrag = () => {
+    dragging = false;
+    document.body.style.userSelect = '';
+  };
+
+  handle.addEventListener('mousedown', e => {
+    if (e.target.closest('button')) return;
     e.preventDefault();
     startDrag(e.clientX, e.clientY);
   });
-  window.addEventListener("mousemove", e => moveDrag(e.clientX, e.clientY));
-  window.addEventListener("mouseup", () => dragging = false);
 
-  handle.addEventListener("touchstart", e => {
+  window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+  window.addEventListener('mouseup', endDrag);
+
+  handle.addEventListener('touchstart', e => {
+    if (e.target.closest('button')) return;
     const t = e.touches[0];
+    if (!t) return;
     startDrag(t.clientX, t.clientY);
-  }, {passive:true});
-  window.addEventListener("touchmove", e => {
+  }, { passive: true });
+
+  window.addEventListener('touchmove', e => {
     const t = e.touches[0];
-    if (t) moveDrag(t.clientX, t.clientY);
-  }, {passive:true});
-  window.addEventListener("touchend", () => dragging = false);
-}
+    if (!t) return;
+    moveDrag(t.clientX, t.clientY);
+  }, { passive: true });
 
+  window.addEventListener('touchend', endDrag);
 
-function sanitizeScores(rows) {
-  return rows.map(r => {
-    const o = {};
-    SCORE_COLUMNS.forEach(c => o[c] = r[c]);
-    return o;
-  });
-}
-
-function getScores() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try { return sanitizeScores(JSON.parse(saved)); } catch (e) { console.error(e); }
+  if (toggleBtn) {
+    toggleBtn.addEventListener('mousedown', e => e.stopPropagation());
+    toggleBtn.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
   }
-  return sanitizeScores(INITIAL_SCORES);
-}
-
-function saveScores(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeScores(data)));
-}
-
-function unique(arr) {
-  return [...new Set(arr)];
 }
 
 function populateSelects() {
   const scores = getScores();
-  const years = unique(scores.map(r => String(r["年度"]))).sort();
-  const clubs = CLUB_MASTER.map(r => r["部活動"]).sort();
-
-  document.getElementById("selYear").innerHTML =
-    '<option value="">すべて</option>' + years.map(y => `<option value="${y}">${y}</option>`).join("");
-  document.getElementById("selClub").innerHTML =
-    '<option value="">すべて</option>' + clubs.map(c => `<option value="${c}">${c}</option>`).join("");
-  document.getElementById("inClub").innerHTML =
-    clubs.map(c => `<option value="${c}">${c}</option>`).join("");
+  const clubs = getClubMaster().sort((a, b) => a["部活動"].localeCompare(b["部活動"], 'ja'));
+  if (window.inClub) inClub.innerHTML = clubs.map(c => `<option value="${c['部活動']}">${c['部活動']}</option>`).join('');
 }
 
 function buildProjectionHeader() {
-  const row = document.getElementById("projectionHeadRow");
-  row.innerHTML = SCORE_COLUMNS.map(c => `
-    <th>
-      <label>
-        <input type="checkbox" class="pj" value="${c}" ${state.projectionColumns.includes(c) ? "checked" : ""}>
-        <span>${c}</span>
-      </label>
-    </th>
-  `).join("");
-  document.querySelectorAll(".pj").forEach(el => {
-    el.addEventListener("change", handleProjectionChange);
-  });
+  projectionHeadRow.innerHTML = SCORE_COLUMNS.map(c => `
+    <th><label><input type="checkbox" class="pj" value="${c}" ${state.projectionColumns.includes(c) ? 'checked' : ''}><span>${c}</span></label></th>`).join('');
+  document.querySelectorAll('.pj').forEach(el => el.addEventListener('change', handleProjectionChange));
 }
-
-function handleProjectionChange() {
-  const checked = [...document.querySelectorAll(".pj:checked")].map(el => el.value);
-  if (!checked.length) {
-    alert("少なくとも1つ列を残してください。");
-    this.checked = true;
-    return;
-  }
+function handleProjectionChange(e) {
+  const checked = [...document.querySelectorAll('.pj:checked')].map(el => el.value);
+  if (!checked.length) { alert('少なくとも1つ列を残してください。'); e.target.checked = true; return; }
   state.projectionColumns = checked;
-  if (state.currentKind === "scores") {
-    renderScoresLike(state.baseRows, state.currentMode);
-  } else if (state.currentKind === "join") {
-    runJoin();
-  }
+  if (state.currentKind === 'scores') renderScoresLike(state.baseRows, state.currentMode);
+  else if (state.currentKind === 'join') runJoin();
 }
-
-function pickColumns(rows, columns) {
-  return rows.map(r => {
-    const obj = {};
-    columns.forEach(c => obj[c] = r[c]);
-    return obj;
-  });
-}
-
-function updateToolbar(mode, rows) {
-  state.currentMode = mode;
-  document.getElementById("modeBadge").textContent = mode;
-  document.getElementById("resultInfo").textContent = `${rows.length}件を表示`;
-}
-
-function setProjectionAreaVisible(visible) {
-  document.getElementById("projectionArea").style.display = visible ? "block" : "none";
-}
-
-function hideJoinVisual() {
-  document.getElementById("joinVisual").style.display = "none";
-}
-
-function tableHtml(rows, columns, cls="main-table") {
+function pickColumns(rows, columns) { return rows.map(r => Object.fromEntries(columns.map(c => [c, r[c]]))); }
+function updateToolbar(mode, rows) { modeBadge.textContent = mode; resultInfo.textContent = `${rows.length}件を表示`; state.currentMode = mode; }
+function setProjectionAreaVisible(v) { projectionArea.style.display = v ? 'block' : 'none'; }
+function hideJoinVisual() { joinVisual.style.display = 'none'; }
+function tableHtml(rows, columns, cls='main-table') {
   if (!rows.length) return '<div style="padding:18px;">条件に合うデータがありません。</div>';
-  return `<table class="${cls}"><thead><tr>${columns.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${
-    rows.map(r => `<tr>${columns.map(c => `<td>${r[c] ?? ""}</td>`).join("")}</tr>`).join("")
+  return `<table class="${cls}"><thead><tr>${columns.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r => `<tr>${columns.map(c => `<td>${r[c] ?? ''}</td>`).join('')}</tr>`).join('')
   }</tbody></table>`;
 }
-
-function renderMainTable(rows, columns) {
-  state.currentRows = rows;
-  state.currentColumns = columns;
-  document.getElementById("tableArea").innerHTML = tableHtml(rows, columns, "main-table");
-}
-
+function renderMainTable(rows, columns) { state.currentRows = rows; state.currentColumns = columns; tableArea.innerHTML = tableHtml(rows, columns, 'main-table'); }
 function renderScoresLike(baseRows, modeName) {
-  hideJoinVisual();
-  setTopSwitch("scores");
-  state.currentKind = "scores";
-  state.baseRows = baseRows;
-  buildProjectionHeader();
-  setProjectionAreaVisible(true);
+  hideJoinVisual(); setTopSwitch('scores'); state.currentKind = 'scores'; state.baseRows = baseRows; buildProjectionHeader(); setProjectionAreaVisible(true);
   const displayColumns = state.projectionColumns.length ? state.projectionColumns : [...SCORE_COLUMNS];
-  const displayRows = pickColumns(baseRows, displayColumns);
-  updateToolbar(modeName, displayRows);
-  renderMainTable(displayRows, displayColumns);
+  const displayRows = pickColumns(baseRows, displayColumns); updateToolbar(modeName, displayRows); renderMainTable(displayRows, displayColumns);
 }
-
-function showScores() {
-  setTopSwitch("scores");
-  renderScoresLike(getScores(), "成績テーブル");
-}
-
+function showScores() { renderScoresLike(getScores(), '成績テーブル'); }
 function showClubMaster() {
-  setTopSwitch("club");
-  hideJoinVisual();
-  state.currentKind = "club";
-  setProjectionAreaVisible(false);
-  updateToolbar("部活動マスタ", CLUB_MASTER);
-  renderMainTable(CLUB_MASTER, ["部活動","顧問","活動日","活動場所"]);
+  setTopSwitch('club'); hideJoinVisual(); state.currentKind = 'club'; setProjectionAreaVisible(false);
+  const clubs = getClubMaster(); updateToolbar('部活動マスタ', clubs); renderMainTable(clubs, ['部活動','顧問','活動日','活動場所']);
 }
-
-function showMath80() {
-  document.getElementById("selMathMin").value = 80;
-  document.getElementById("selYear").value = "";
-  document.getElementById("selGrade").value = "";
-  document.getElementById("selClass").value = "";
-  document.getElementById("selClub").value = "";
+function clearSelectionFilters() {
+  if (window.presetCondition) presetCondition.value = 'all';
+  showScores();
+}
+function applyPresetCondition() {
   runSelection();
 }
-
 function runSelection() {
-  const year = document.getElementById("selYear").value;
-  const grade = document.getElementById("selGrade").value;
-  const cls = document.getElementById("selClass").value;
-  const club = document.getElementById("selClub").value;
-  const mathMin = document.getElementById("selMathMin").value;
+  const preset = presetCondition ? presetCondition.value : 'all';
+  let rows = getScores();
 
-  const rows = getScores().filter(r => {
-    if (year && String(r["年度"]) !== year) return false;
-    if (grade && String(r["学年"]) !== grade) return false;
-    if (cls && String(r["クラス"]) !== cls) return false;
-    if (club && String(r["部活動"]) !== club) return false;
-    if (mathMin !== "" && Number(r["数学点数"]) < Number(mathMin)) return false;
-    return true;
-  });
+  if (preset === 'math80') rows = rows.filter(r => Number(r['数学点数']) >= 80);
+  else if (preset === 'english80') rows = rows.filter(r => Number(r['英語点数']) >= 80);
+  else if (preset === 'male') rows = rows.filter(r => r['性別'] === '男');
+  else if (preset === 'female') rows = rows.filter(r => r['性別'] === '女');
+  else if (preset === 'sportsClub') rows = rows.filter(r => SPORTS_CLUBS.includes(r['部活動']));
+  else if (preset === 'cultureClub') rows = rows.filter(r => !SPORTS_CLUBS.includes(r['部活動']));
 
-  renderScoresLike(rows, "選択結果");
+  const labelMap = {
+    all: '成績テーブル',
+    math80: '選択：数学80点以上',
+    english80: '選択：英語80点以上',
+    male: '選択：性別 男',
+    female: '選択：性別 女',
+    sportsClub: '選択：運動部',
+    cultureClub: '選択：文化部'
+  };
+  renderScoresLike(rows, labelMap[preset] || '選択結果');
 }
-
 function makeJoinRows() {
-  const keyNeeded = "部活動";
+  const keyNeeded = '部活動';
   const leftCols = state.projectionColumns.includes(keyNeeded) ? [...state.projectionColumns] : [...state.projectionColumns, keyNeeded];
-  const projectedSource = pickColumns(state.baseRows, leftCols);
-  const masterMap = Object.fromEntries(CLUB_MASTER.map(r => [r["部活動"], r]));
+  const projectedSource = pickColumns(state.baseRows.length ? state.baseRows : getScores(), leftCols);
+  const masterMap = Object.fromEntries(getClubMaster().map(r => [r['部活動'], r]));
   const joined = projectedSource.map(r => {
-    const club = masterMap[r["部活動"]] || {};
-    return {
-      ...r,
-      "顧問": club["顧問"] || "",
-      "活動日": club["活動日"] || "",
-      "活動場所": club["活動場所"] || ""
-    };
+    const club = masterMap[r['部活動']] || {};
+    return { ...r, '顧問': club['顧問'] || '', '活動日': club['活動日'] || '', '活動場所': club['活動場所'] || '' };
   });
   return { leftCols, projectedSource, joined };
 }
-
 function runJoin() {
-  if (state.currentKind === "club") {
-    showScores();
-  }
-  setTopSwitch("join");
-  state.currentKind = "join";
+  if (state.currentKind === 'club') state.baseRows = getScores();
+  setTopSwitch('join'); state.currentKind = 'join';
   const { leftCols, projectedSource, joined } = makeJoinRows();
-  const masterRows = CLUB_MASTER.filter(m => unique(projectedSource.map(r => r["部活動"])).includes(m["部活動"]));
+  const clubs = getClubMaster();
+  const masterRows = clubs.filter(m => unique(projectedSource.map(r => r['部活動'])).includes(m['部活動']));
   const resultCols = [...leftCols, ...JOIN_EXTRA_COLUMNS];
-
-  document.getElementById("joinLeft").innerHTML = tableHtml(projectedSource.slice(0, 12), leftCols, "compact-table");
-  document.getElementById("joinRight").innerHTML = tableHtml(masterRows, ["部活動","顧問","活動日","活動場所"], "compact-table");
-  document.getElementById("joinResult").innerHTML = tableHtml(joined.slice(0, 12), resultCols, "compact-table");
-  document.getElementById("joinVisual").style.display = "block";
-
-  setProjectionAreaVisible(true);
-  updateToolbar("結合結果", joined);
-  renderMainTable(joined, resultCols);
+  joinLeft.innerHTML = tableHtml(projectedSource.slice(0, 12), leftCols, 'compact-table');
+  joinRight.innerHTML = tableHtml(masterRows, ['部活動','顧問','活動日','活動場所'], 'compact-table');
+  joinResult.innerHTML = tableHtml(joined.slice(0, 12), resultCols, 'compact-table');
+  joinVisual.style.display = 'block'; setProjectionAreaVisible(true); updateToolbar('結合結果', joined); renderMainTable(joined, resultCols);
 }
-
 function addRecord() {
   const rec = {
-    "年度": Number(document.getElementById("inYear").value),
-    "学年": Number(document.getElementById("inGrade").value),
-    "クラス": document.getElementById("inClass").value,
-    "氏名": document.getElementById("inName").value.trim(),
-    "数学点数": Number(document.getElementById("inMath").value),
-    "英語点数": Number(document.getElementById("inEnglish").value),
-    "国語点数": Number(document.getElementById("inJapanese").value),
-    "部活動": document.getElementById("inClub").value
+    '年度': Number(inYear.value), '学年': Number(inGrade.value), 'クラス': inClass.value, '氏名': inName.value.trim(), '性別': inGender.value,
+    '数学点数': Number(inMath.value), '英語点数': Number(inEnglish.value), '国語点数': Number(inJapanese.value), '部活動': inClub.value
   };
-  if (!rec["氏名"]) {
-    alert("氏名を入力してください。");
-    return;
-  }
-  const rows = getScores();
-  rows.push(rec);
-  saveScores(rows);
-  populateSelects();
-  showScores();
-  document.getElementById("addMessage").textContent = `追加しました。現在 ${rows.length} 件です。`;
+  if (!rec['氏名']) return alert('氏名を入力してください。');
+  const rows = getScores(); rows.push(rec); saveScores(rows); populateSelects(); showScores();
+  addMessage.textContent = `成績レコードを追加しました。現在 ${rows.length} 件です。`;
 }
-
+function addClubRecord() {
+  const rec = { '部活動': clubNameInput.value.trim(), '顧問': clubTeacherInput.value.trim(), '活動日': clubDayInput.value, '活動場所': clubPlaceInput.value.trim() };
+  if (!rec['部活動']) return alert('部活動名を入力してください。');
+  const clubs = getClubMaster();
+  if (clubs.some(c => c['部活動'] === rec['部活動'])) return alert('同じ部活動名がすでにあります。');
+  clubs.push(rec); saveClubMaster(clubs); populateSelects();
+  if (state.currentKind === 'club') showClubMaster();
+  clubAddMessage.textContent = `部活動レコードを追加しました。現在 ${clubs.length} 件です。`;
+  clubNameInput.value = ''; clubTeacherInput.value = ''; clubPlaceInput.value = '';
+}
 function resetData() {
-  if (!confirm("追加したデータを消して、初期100件に戻します。よろしいですか？")) return;
-  localStorage.removeItem(STORAGE_KEY);
-  populateSelects();
-  showScores();
-  document.getElementById("addMessage").textContent = "初期データに戻しました。";
+  if (!confirm('追加した成績データを消して、初期状態に戻します。よろしいですか？')) return;
+  localStorage.removeItem(STORAGE_KEY); populateSelects(); showScores(); addMessage.textContent = '成績データを初期化しました。';
 }
-
+function resetClubData() {
+  if (!confirm('追加した部活動データを消して、初期状態に戻します。よろしいですか？')) return;
+  localStorage.removeItem(CLUB_STORAGE_KEY); populateSelects();
+  if (state.currentKind === 'club') showClubMaster(); else showScores();
+  clubAddMessage.textContent = '部活動データを初期化しました。';
+}
 function downloadCurrentCsv() {
   const cols = state.currentColumns;
-  const escapeCsv = (v) => {
-    const s = String(v ?? "");
-    if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
-    return s;
-  };
-  const csv = [cols.join(","), ...state.currentRows.map(r => cols.map(c => escapeCsv(r[c])).join(","))].join("\n");
-  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "database_result.csv";
-  a.click();
-  URL.revokeObjectURL(url);
+  const esc = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = [cols.join(','), ...state.currentRows.map(r => cols.map(c => esc(r[c])).join(','))].join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type:'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'database_result.csv'; a.click(); URL.revokeObjectURL(url);
 }
 
 populateSelects();
-enableFloatingGuide();
+['floatingGuide','floatingSelect','floatingScore','floatingClub'].forEach(enableDrag);
 showScores();
 </script>
 </body>
